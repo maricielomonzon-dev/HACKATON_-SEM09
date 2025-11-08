@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h3>
+      Un conocido portal de educación en tecnología está ofreciendo programas
+      para aprender a desarrollar aplicaciones. Escribe un programa que le
+      indique a la persona interesada cuánto deberá pagar mensualmente de
+      acuerdo a la opción elegida. El programa educativo contempla 3 diferentes
+      niveles, cada uno con su costo mensual: • Course: $4999 MXN • Carrera
+      $3999 MXN • Master: $2999 MXN Adicionalmente preguntar si cuenta con
+      alguna beca y aplicar el descuento correspondiente al precio final. • Beca
+      Facebook: 20% de descuento. • Beca Google: 15% de descuento. • Beca Jesua:
+      50% de descuento. Finalmente, además del precio mensual con descuento,
+      indicar al usuario cuánto gastaría en total por el curso elegido, tomando
+      en cuenta las siguientes duraciones: • Course: 2 meses • Carrera 6 meses •
+      Master: 12 meses
+    </h3>
+    <script>
+      function calcularPago() {
+        let programa = prompt(
+          "Elige el programa que deseas: course, carrera o master"
+        ).toLowerCase();
+        let beca = prompt(
+          "¿Tienes alguna beca? (facebook, google, jesua o ninguna)"
+        ).toLowerCase();
+        let costoMensual;
+        let duracionMeses;
+
+        if (programa === "course") {
+          costoMensual = 4999;
+          duracionMeses = 2;
+        } else if (programa === "carrera") {
+          costoMensual = 3999;
+          duracionMeses = 6;
+        } else if (programa === "master") {
+          costoMensual = 2999;
+          duracionMeses = 12;
+        } else {
+          console.log("Programa no válido. Intenta de nuevo.");
+          return; // sale del programa si el valor no es correcto
+        }
+
+        let descuento = 0;
+        if (beca === "facebook") {
+          descuento = 0.2;
+        } else if (beca === "google") {
+          descuento = 0.15;
+        } else if (beca === "jesua") {
+          descuento = 0.5;
+        } else if (beca === "ninguna") {
+          descuento = 0;
+        } else {
+          console.log("Beca no reconocida, no se aplicará descuento.");
+        }
+
+        let precioMensualConDescuento = costoMensual - costoMensual * descuento;
+
+        let costoTotal = precioMensualConDescuento * duracionMeses;
+
+        console.log("Programa elegido: " + programa.toUpperCase());
+        console.log("Beca aplicada: " + descuento * 100 + "%");
+        console.log(
+          "Costo mensual con descuento: $" +
+            precioMensualConDescuento.toFixed(2) +
+            " MXN"
+        );
+        console.log("Duración: " + duracionMeses + " meses");
+        console.log(
+          "Costo total del programa: $" + costoTotal.toFixed(2) + " MXN"
+        );
+      }
+      calcularPago();
+    </script>
+  </body>
+</html>

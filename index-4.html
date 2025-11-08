@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>
+      Crear un programa que tome dos arreglos de números y que retorne un
+      booleano, unir los dos arreglos en uno solo, si la longitud del nuevo
+      arreglo es mayor o igual a 10 que retorne true si es menor a 10 que
+      retorne false.
+    </h2>
+    <p>Arreglo1: [2, 5, 2, 3, 7, 2]</p>
+    <p>Arreglo2: [1, 5, 3, 3]</p>
+    <p>ArregloNuevo: [2, 5, 2, 3, 7, 2, 1, 5, 3, 3] True</p>
+    <script>
+      let arreglo1 = [2, 5, 2, 3, 7, 2];
+      let arreglo2 = [1, 5, 3, 3];
+      let arregloNuevo = arreglo1.concat(arreglo2);
+      //.concat() une dos (o más) arreglos en uno solo
+
+      console.log("ArregloNuevo:", arregloNuevo);
+
+      if (arregloNuevo.length >= 10) {
+        console.log(true);
+      } else {
+        console.log(false);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h3>
+      Escribe un programa que responda a un usuario que quiere comprar un helado
+      en una conocida marca de comida rápida cuánto le costará en función del
+      topping que elija. • El helado sin topping cuesta 50 MXN. • El topping de
+      oreo cuesta 10 MXN. • El topping de KitKat cuesta 15 MXN. • El topping de
+      brownie cuesta 20 MXN. En caso de no disponer del topping solicitado por
+      el usuario, el programa le indicará “no tenemos este topping, lo
+      sentimos.” y a continuación le informará el precio del helado sin ningún
+      topping.
+    </h3>
+    <script>
+        let topping = prompt(
+            "¿Qué topping quieres para tu helado? (oreo, kitkat, brownie)"
+        ).toLowerCase();
+        let precioHelado = 50;
+        let precioTopping = 0;
+    
+        switch (topping) {
+            case "oreo":
+            precioTopping = 10;
+            break;
+            case "kitkat":
+            precioTopping = 15;
+            break;
+            case "brownie":
+            precioTopping = 20;
+            break;
+            default:
+            alert(
+                "No tenemos este topping, lo sentimos. El precio del helado sin ningún topping es de " +
+                precioHelado +
+                " MXN."
+            );
+            precioTopping = 0;
+        }
+    
+        let precioTotal = precioHelado + precioTopping;
+        if (precioTopping > 0) {
+            alert(
+            "El precio total de tu helado con topping de " +
+                topping +
+                " es de " +
+                precioTotal +
+                " MXN."
+            );
+        }
+    </script>
+  </body>
+</html>
